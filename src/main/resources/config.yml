@@ -1,0 +1,12 @@
+# ====================================
+#       LuckyBlocks Configuration
+# ====================================
+
+# Maximum number of lucky blocks a player can have spawned at once
+# Set to -1 for unlimited
+max-lucky-blocks-per-player: 3
+
+# Plugin settings
+settings:
+  # Enable debug logging (useful for troubleshooting)
+  debug: false

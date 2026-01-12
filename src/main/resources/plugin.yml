@@ -1,0 +1,36 @@
+name: LuckyBlocks
+version: '${project.version}'
+main: gg.gianluca.luckyblocks.LuckyBlocksPlugin
+api-version: '1.21'
+load: POSTWORLD
+authors: [ Gianluca ]
+description: Advanced Lucky Blocks plugin with requirements and actions
+softdepend: [ Vault, PlaceholderAPI ]
+
+commands:
+  luckyblocks:
+    description: Main Lucky Blocks command
+    usage: /<command> [list|reload|spawn]
+    aliases: [ lb, luckyblock ]
+
+permissions:
+  luckyblocks.*:
+    description: Access to all Lucky Blocks permissions
+    default: op
+    children:
+      luckyblocks.command: true
+      luckyblocks.command.list: true
+      luckyblocks.command.reload: true
+      luckyblocks.command.spawn: true
+  luckyblocks.command:
+    description: Access to Lucky Blocks command
+    default: op
+  luckyblocks.command.list:
+    description: List all lucky blocks
+    default: op
+  luckyblocks.command.reload:
+    description: Reload the plugin
+    default: op
+  luckyblocks.command.spawn:
+    description: Spawn a lucky block
+    default: op

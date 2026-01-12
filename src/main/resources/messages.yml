@@ -1,0 +1,28 @@
+# LuckyBlocks Messages Configuration
+# Use MiniMessage format for all messages
+# Documentation: https://docs.advntr.dev/minimessage/format.html
+
+# General Messages
+prefix: "<gold><bold>LuckyBlocks</bold> <gray>»</gray> "
+
+# Permission Messages
+no-permission: "<red>You don't have permission to use this command!"
+
+# Command Messages
+unknown-command: "<red>Unknown command! Use /luckyblocks for help."
+player-only: "<red>This command can only be used by players!"
+
+# List Command
+no-lucky-blocks: "<red>There are no lucky blocks configured!"
+
+# Reload Command
+reload-success: "<green>Plugin reloaded successfully!"
+
+# Spawn Command
+spawn-usage: "<yellow>Usage: /luckyblocks spawn <block>"
+spawn-success: "<green>Lucky block '<yellow>%block%</yellow>' spawned successfully!"
+lucky-block-not-found: "<red>Lucky block '<yellow>%block%</yellow>' not found!"
+
+# Lucky Block Messages
+not-your-block: "<red>This is not your lucky block!"
+max-lucky-blocks-reached: "<red>You already have %max% lucky blocks spawned! Break them first."
