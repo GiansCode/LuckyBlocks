@@ -65,6 +65,7 @@ public class ConfigurationManager {
         createOverworldStoneBlock();
         createNetherBlock();
         createAdvancedBlock();
+        createWorldGuardBlock();
     }
     
     private void createOverworldStoneBlock() {
@@ -99,10 +100,16 @@ public class ConfigurationManager {
             writer.write("    type: WORLD\n");
             writer.write("    environment: NORMAL  # NORMAL = overworld, NETHER = nether, THE_END = end\n");
             writer.write("  \n");
-            writer.write("  # Block type requirement - must break STONE\n");
+            writer.write("  # Block type requirement - can break multiple block types\n");
+            writer.write("  # Use 'material' for single block, 'materials' for multiple, or 'regex' for pattern\n");
             writer.write("  block:\n");
             writer.write("    type: BLOCK_TYPE\n");
-            writer.write("    material: STONE\n");
+            writer.write("    materials:\n");
+            writer.write("      - STONE\n");
+            writer.write("      - COBBLESTONE\n");
+            writer.write("      - ANDESITE\n");
+            writer.write("      - DIORITE\n");
+            writer.write("      - GRANITE\n");
             writer.write("\n");
             writer.write("# Hologram displayed above the lucky block\n");
             writer.write("# Supports MiniMessage formatting and PlaceholderAPI placeholders\n");
@@ -303,5 +310,89 @@ public class ConfigurationManager {
     
     public boolean isDebugEnabled() {
         return config.getBoolean("settings.debug", false);
+    }
+    
+    private void createWorldGuardBlock() {
+        File file = new File(blocksFolder, "worldguard_example.yml");
+        if (file.exists()) return;
+        
+        try {
+            java.io.FileWriter writer = new java.io.FileWriter(file);
+            writer.write("# ====================================\n");
+            writer.write("#   WorldGuard Region Lucky Block\n");
+            writer.write("# ====================================\n");
+            writer.write("# This lucky block spawns when breaking blocks within WorldGuard regions\n");
+            writer.write("# Shows how to use WorldGuard integration with multiple block types\n");
+            writer.write("\n");
+            writer.write("# Block Settings\n");
+            writer.write("block-type: GOLD_BLOCK\n");
+            writer.write("spawn-chance: 75.0\n");
+            writer.write("despawn-time: 150\n");
+            writer.write("despawn-message: '<gold>Your regional lucky block has despawned!'\n");
+            writer.write("\n");
+            writer.write("# Requirements\n");
+            writer.write("requirements:\n");
+            writer.write("  # WorldGuard requirement - OPTION 1: Specific region(s)\n");
+            writer.write("  # Uncomment to require player to be in one of these regions:\n");
+            writer.write("  # region:\n");
+            writer.write("  #   type: WORLDGUARD\n");
+            writer.write("  #   regions:\n");
+            writer.write("  #     - mining_area\n");
+            writer.write("  #     - quarry\n");
+            writer.write("  #     - resource_zone\n");
+            writer.write("  \n");
+            writer.write("  # WorldGuard requirement - OPTION 2: ANY region (used in this example)\n");
+            writer.write("  # This makes lucky blocks spawn only in ANY protected region\n");
+            writer.write("  region:\n");
+            writer.write("    type: WORLDGUARD\n");
+            writer.write("    any-region: true  # Player must be in ANY region\n");
+            writer.write("  \n");
+            writer.write("  # Multiple block types requirement\n");
+            writer.write("  # Accepts ANY of these block types\n");
+            writer.write("  block:\n");
+            writer.write("    type: BLOCK_TYPE\n");
+            writer.write("    materials:\n");
+            writer.write("      - STONE\n");
+            writer.write("      - DEEPSLATE\n");
+            writer.write("      - COBBLESTONE\n");
+            writer.write("      - DIRT\n");
+            writer.write("      - GRAVEL\n");
+            writer.write("      - SAND\n");
+            writer.write("  \n");
+            writer.write("  # Optional: World requirement\n");
+            writer.write("  world:\n");
+            writer.write("    type: WORLD\n");
+            writer.write("    environment: NORMAL\n");
+            writer.write("\n");
+            writer.write("# Hologram\n");
+            writer.write("hologram:\n");
+            writer.write("  - '<gold><bold>Regional Lucky Block'\n");
+            writer.write("  - '<yellow>Owner: <white>%player_name%'\n");
+            writer.write("  - '<gray>Despawns in: <white>%luckyblocks_countdown%s'\n");
+            writer.write("\n");
+            writer.write("# Spawn Actions\n");
+            writer.write("spawn-actions:\n");
+            writer.write("  - '[MESSAGE] <gold>A lucky block has spawned in your region!'\n");
+            writer.write("  - '[SOUND] BLOCK_NOTE_BLOCK_BELL~~1.0~~1.5'\n");
+            writer.write("  - '[TITLE] <gold><bold>Lucky Block!~~<yellow>Protected region bonus!~~20~~60~~20'\n");
+            writer.write("\n");
+            writer.write("# Break Actions\n");
+            writer.write("break-actions:\n");
+            writer.write("  - '[MESSAGE] <green>Regional lucky block opened!'\n");
+            writer.write("  - '[SOUND] ENTITY_PLAYER_LEVELUP~~1.0~~1.0'\n");
+            writer.write("  - '[COMMAND] give %player% diamond 8'\n");
+            writer.write("  \n");
+            writer.write("  # Chance-based rewards\n");
+            writer.write("  - '[COMMAND] {chance:60} give %player% gold_ingot 16'\n");
+            writer.write("  - '[COMMAND] {chance:40} give %player% emerald 4'\n");
+            writer.write("  - '[COMMAND] {chance:30} give %player% enchanted_golden_apple 1'\n");
+            writer.write("  \n");
+            writer.write("  # Delayed money reward\n");
+            writer.write("  - '[COMMAND] {delay:20} eco give %player% 2500'\n");
+            writer.write("  - '[MESSAGE] {delay:40} <gold>+$2,500 region bonus!'\n");
+            writer.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

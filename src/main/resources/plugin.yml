@@ -5,7 +5,7 @@ api-version: '1.21'
 load: POSTWORLD
 authors: [ Gianluca ]
 description: Advanced Lucky Blocks plugin with requirements and actions
-softdepend: [ Vault, PlaceholderAPI ]
+softdepend: [ Vault, PlaceholderAPI, WorldGuard ]
 
 commands:
   luckyblocks:

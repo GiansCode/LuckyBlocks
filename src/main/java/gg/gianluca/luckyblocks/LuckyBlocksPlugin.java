@@ -117,6 +117,11 @@ public class LuckyBlocksPlugin extends JavaPlugin {
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             RequirementsUtil.registerProcessor("PLACEHOLDER", new PlaceholderProcessor());
         }
+        
+        if (Bukkit.getPluginManager().isPluginEnabled("WorldGuard")) {
+            RequirementsUtil.registerProcessor("WORLDGUARD", new WorldGuardProcessor(true));
+            getLogger().info("WorldGuard integration enabled!");
+        }
     }
     
     public void reload() {
